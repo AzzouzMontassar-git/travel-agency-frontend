@@ -1,0 +1,44 @@
+{
+  "avis": [
+    {
+      "id": 1,
+      "note": 5,
+      "commentaire": "Voyage absolument fantastique ! L'organisation était parfaite et les guides très professionnels. Je recommande vivement cette agence.",
+      "dateAvis": "2025-07-15",
+      "voyageId": 1,
+      "utilisateurId": 1,
+      "nomUtilisateur": "Marie Dupont",
+      "emailUtilisateur": "marie.dupont@email.com"
+    },
+    {
+      "id": 2,
+      "note": 4,
+      "commentaire": "Très bonne expérience globale. Quelques petits détails à améliorer mais dans l'ensemble très satisfait du voyage.",
+      "dateAvis": "2025-07-10",
+      "voyageId": 2,
+      "utilisateurId": 2,
+      "nomUtilisateur": "Jean Martin",
+      "emailUtilisateur": "jean.martin@email.com"
+    },
+    {
+      "id": 3,
+      "note": 5,
+      "commentaire": "Expérience inoubliable ! Les paysages étaient à couper le souffle et l'hébergement exceptionnel.",
+      "dateAvis": "2025-07-08",
+      "voyageId": 3,
+      "utilisateurId": 3,
+      "nomUtilisateur": "Sophie Leblanc",
+      "emailUtilisateur": "sophie.leblanc@email.com"
+    },
+    {
+      "id": 4,
+      "note": 3,
+      "commentaire": "Voyage correct mais quelques désagréments au niveau des transports. Le guide était très sympathique.",
+      "dateAvis": "2025-07-05",
+      "voyageId": 1,
+      "utilisateurId": 4,
+      "nomUtilisateur": "Pierre Rousseau",
+      "emailUtilisateur": "pierre.rousseau@email.com"
+    }
+  ]
+}

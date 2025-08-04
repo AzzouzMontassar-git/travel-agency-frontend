@@ -1,0 +1,238 @@
+{
+  "voyages": [
+    {
+      "id": 1,
+      "titre": "Thailand Adventure",
+      "description": "Découvrez les temples majestueux et les plages paradisiaques de la Thaïlande. Un voyage inoubliable entre culture et détente dans ce joyau de l'Asie du Sud-Est.",
+      "destination": "Thailand",
+      "dateDepart": "2025-08-15",
+      "dateRetour": "2025-08-18",
+      "prix": 149.00,
+      "placesDisponibles": 12,
+      "typeVoyage": "Culturel",
+      "typeTransport": "AVION",
+      "image": "assets/img/package-1.jpg",
+      "duree": "3 jours",
+      "nombrePersonnes": "2 Personnes",
+      "note": 5,
+      "inclus": [
+        "Vol aller-retour",
+        "Hôtel 4 étoiles",
+        "Petit-déjeuner",
+        "Guide touristique",
+        "Assurance voyage"
+      ],
+      "programme": [
+        {
+          "jour": 1,
+          "activites": "Arrivée à Bangkok, visite du Grand Palais"
+        },
+        {
+          "jour": 2,
+          "activites": "Excursion aux temples d'Ayutthaya"
+        },
+        {
+          "jour": 3,
+          "activites": "Marché flottant et départ"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titre": "Indonesia Paradise",
+      "description": "Explorez les îles paradisiaques d'Indonésie avec leurs volcans actifs, leurs plages de sable blanc et leur riche biodiversité marine.",
+      "destination": "Indonesia",
+      "dateDepart": "2025-09-01",
+      "dateRetour": "2025-09-04",
+      "prix": 139.00,
+      "placesDisponibles": 8,
+      "typeVoyage": "Aventure",
+      "typeTransport": "AVION",
+      "image": "assets/img/package-2.jpg",
+      "duree": "3 jours",
+      "nombrePersonnes": "2 Personnes",
+      "note": 5,
+      "inclus": [
+        "Vol aller-retour",
+        "Hébergement traditionnel",
+        "Tous les repas",
+        "Excursions en bateau",
+        "Équipement de plongée"
+      ],
+      "programme": [
+        {
+          "jour": 1,
+          "activites": "Arrivée à Bali, découverte de Ubud"
+        },
+        {
+          "jour": 2,
+          "activites": "Ascension du volcan Batur au lever du soleil"
+        },
+        {
+          "jour": 3,
+          "activites": "Plongée à Nusa Penida et départ"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titre": "Malaysia Discovery",
+      "description": "Plongez dans la diversité culturelle de la Malaisie, entre gratte-ciels modernes de Kuala Lumpur et forêts tropicales anciennes.",
+      "destination": "Malaysia",
+      "dateDepart": "2025-09-15",
+      "dateRetour": "2025-09-18",
+      "prix": 189.00,
+      "placesDisponibles": 15,
+      "typeVoyage": "Découverte",
+      "typeTransport": "AVION",
+      "image": "assets/img/package-3.jpg",
+      "duree": "3 jours",
+      "nombrePersonnes": "2 Personnes",
+      "note": 5,
+      "inclus": [
+        "Vol aller-retour",
+        "Hôtel 5 étoiles",
+        "Petit-déjeuner et dîner",
+        "Transport privé",
+        "Visites guidées"
+      ],
+      "programme": [
+        {
+          "jour": 1,
+          "activites": "Visite de Kuala Lumpur et ses tours Petronas"
+        },
+        {
+          "jour": 2,
+          "activites": "Excursion aux grottes de Batu et Cameron Highlands"
+        },
+        {
+          "jour": 3,
+          "activites": "Malacca historique et départ"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titre": "Japan Traditional",
+      "description": "Immergez-vous dans la culture millénaire du Japon, entre temples zen, jardins traditionnels et modernité tokyoïte.",
+      "destination": "Japan",
+      "dateDepart": "2025-10-01",
+      "dateRetour": "2025-10-05",
+      "prix": 299.00,
+      "placesDisponibles": 10,
+      "typeVoyage": "Culturel",
+      "typeTransport": "AVION",
+      "image": "assets/img/destination-1.jpg",
+      "duree": "4 jours",
+      "nombrePersonnes": "2 Personnes",
+      "note": 5,
+      "inclus": [
+        "Vol aller-retour",
+        "Ryokan traditionnel",
+        "Repas kaiseki",
+        "JR Pass",
+        "Cérémonie du thé"
+      ],
+      "programme": [
+        {
+          "jour": 1,
+          "activites": "Arrivée à Tokyo, quartier d'Asakusa"
+        },
+        {
+          "jour": 2,
+          "activites": "Kyoto : temples Kinkaku-ji et Fushimi Inari"
+        },
+        {
+          "jour": 3,
+          "activites": "Nara et ses daims sacrés"
+        },
+        {
+          "jour": 4,
+          "activites": "Retour à Tokyo, quartier de Shibuya"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titre": "Morocco Sahara",
+      "description": "Découvrez la magie du Maroc, des souks colorés de Marrakech aux dunes dorées du Sahara sous un ciel étoilé.",
+      "destination": "Morocco",
+      "dateDepart": "2025-10-20",
+      "dateRetour": "2025-10-24",
+      "prix": 249.00,
+      "placesDisponibles": 6,
+      "typeVoyage": "Aventure",
+      "typeTransport": "AVION",
+      "image": "assets/img/destination-2.jpg",
+      "duree": "4 jours",
+      "nombrePersonnes": "2 Personnes",
+      "note": 4,
+      "inclus": [
+        "Vol aller-retour",
+        "Riad traditionnel",
+        "Bivouac dans le désert",
+        "Transport 4x4",
+        "Repas berbères"
+      ],
+      "programme": [
+        {
+          "jour": 1,
+          "activites": "Marrakech : Jemaa el-Fna et Majorelle"
+        },
+        {
+          "jour": 2,
+          "activites": "Route vers le Sahara via l'Atlas"
+        },
+        {
+          "jour": 3,
+          "activites": "Nuit sous les étoiles à Merzouga"
+        },
+        {
+          "jour": 4,
+          "activites": "Retour à Marrakech et départ"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titre": "Greece Islands",
+      "description": "Naviguez entre les îles grecques aux maisons blanches et volets bleus, savourez la cuisine méditerranéenne face à la mer Égée.",
+      "destination": "Greece",
+      "dateDepart": "2025-11-05",
+      "dateRetour": "2025-11-09",
+      "prix": 199.00,
+      "placesDisponibles": 20,
+      "typeVoyage": "Détente",
+      "typeTransport": "BATEAU",
+      "image": "assets/img/destination-3.jpg",
+      "duree": "4 jours",
+      "nombrePersonnes": "2 Personnes",
+      "note": 5,
+      "inclus": [
+        "Ferry inter-îles",
+        "Hôtel vue mer",
+        "Demi-pension",
+        "Excursions guidées",
+        "Dégustation de vins"
+      ],
+      "programme": [
+        {
+          "jour": 1,
+          "activites": "Mykonos : moulins à vent et plages"
+        },
+        {
+          "jour": 2,
+          "activites": "Santorin : coucher de soleil à Oia"
+        },
+        {
+          "jour": 3,
+          "activites": "Exploration de Fira et sources chaudes"
+        },
+        {
+          "jour": 4,
+          "activites": "Dernière matinée à Mykonos"
+        }
+      ]
+    }
+  ]
+}

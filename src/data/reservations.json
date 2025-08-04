@@ -1,0 +1,68 @@
+{
+  "reservations": [
+    {
+      "id": 1,
+      "dateReservation": "2025-07-20",
+      "nombrePersonnes": 2,
+      "montantTotal": 598.00,
+      "statut": "confirmée",
+      "type": "voyage",
+      "voyage": {
+        "id": 1,
+        "titre": "Thailand Adventure",
+        "destination": "Thailand",
+        "prix": 149.00
+      },
+      "hebergement": {
+        "id": 1,
+        "nom": "Grand Hotel Paradise",
+        "prix": 150.00,
+        "nombreNuits": 3
+      },
+      "client": {
+        "name": "Marie Dupont",
+        "email": "marie.dupont@email.com",
+        "phone": "+33 1 23 45 67 89"
+      }
+    },
+    {
+      "id": 2,
+      "dateReservation": "2025-07-18",
+      "nombrePersonnes": 1,
+      "montantTotal": 240.00,
+      "statut": "en_attente",
+      "type": "voyage",
+      "voyage": {
+        "id": 2,
+        "titre": "Bali Paradise",
+        "destination": "Bali",
+        "prix": 240.00
+      },
+      "client": {
+        "name": "Jean Martin",
+        "email": "jean.martin@email.com",
+        "phone": "+33 6 78 90 12 34"
+      }
+    },
+    {
+      "id": 3,
+      "dateReservation": "2025-07-22",
+      "nombrePersonnes": 2,
+      "montantTotal": 700.00,
+      "statut": "confirmée",
+      "type": "hebergement",
+      "hebergement": {
+        "id": 4,
+        "nom": "Maldives Water Villa",
+        "destination": "Maldives",
+        "prix": 350.00,
+        "nombreNuits": 2
+      },
+      "client": {
+        "name": "Sophie Leblanc",
+        "email": "sophie.leblanc@email.com",
+        "phone": "+33 7 89 01 23 45"
+      }
+    }
+  ]
+}

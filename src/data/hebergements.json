@@ -1,0 +1,131 @@
+{
+  "hebergements": [
+    {
+      "id": 1,
+      "nom": "Grand Hotel Paradise",
+      "adresse": "123 Beach Avenue, Phuket, Thailand",
+      "type": "Hotel 5 étoiles",
+      "nombreEtoiles": 5,
+      "prix": 150.00,
+      "description": "Hôtel de luxe en bord de mer avec spa, piscine infinity et restaurants gastronomiques.",
+      "image": "assets/img/hotel-1.jpg",
+      "amenities": [
+        "Piscine",
+        "Spa",
+        "Restaurant",
+        "WiFi gratuit",
+        "Parking",
+        "Climatisation",
+        "Room service"
+      ],
+      "destination": "Thailand",
+      "disponible": true,
+      "note": 4.8
+    },
+    {
+      "id": 2,
+      "nom": "Bali Resort & Spa",
+      "adresse": "456 Tropical Street, Ubud, Bali",
+      "type": "Resort 4 étoiles",
+      "nombreEtoiles": 4,
+      "prix": 120.00,
+      "description": "Resort paisible entouré de rizières avec vue panoramique sur les montagnes.",
+      "image": "assets/img/hotel-2.jpg",
+      "amenities": [
+        "Piscine",
+        "Spa",
+        "Restaurant",
+        "WiFi gratuit",
+        "Yoga",
+        "Climatisation"
+      ],
+      "destination": "Bali",
+      "disponible": true,
+      "note": 4.6
+    },
+    {
+      "id": 3,
+      "nom": "Tokyo City Hotel",
+      "adresse": "789 Shibuya Street, Tokyo, Japan",
+      "type": "Hotel 4 étoiles",
+      "nombreEtoiles": 4,
+      "prix": 180.00,
+      "description": "Hôtel moderne au cœur de Tokyo avec accès direct au métro et vue sur la ville.",
+      "image": "assets/img/hotel-3.jpg",
+      "amenities": [
+        "Restaurant",
+        "WiFi gratuit",
+        "Parking",
+        "Climatisation",
+        "Centre fitness",
+        "Bar"
+      ],
+      "destination": "Japan",
+      "disponible": true,
+      "note": 4.5
+    },
+    {
+      "id": 4,
+      "nom": "Maldives Water Villa",
+      "adresse": "Ocean Paradise, Malé, Maldives",
+      "type": "Villa sur pilotis 5 étoiles",
+      "nombreEtoiles": 5,
+      "prix": 350.00,
+      "description": "Villa luxueuse sur pilotis avec accès direct à l'océan et service personnalisé.",
+      "image": "assets/img/hotel-4.jpg",
+      "amenities": [
+        "Accès océan direct",
+        "Service personnalisé",
+        "Spa privé",
+        "Restaurant gastronomique",
+        "WiFi gratuit",
+        "Climatisation"
+      ],
+      "destination": "Maldives",
+      "disponible": true,
+      "note": 4.9
+    },
+    {
+      "id": 5,
+      "nom": "Paris Grand Palace",
+      "adresse": "Place Vendôme, Paris, France",
+      "type": "Hotel 5 étoiles",
+      "nombreEtoiles": 5,
+      "prix": 280.00,
+      "description": "Hôtel historique de prestige situé au cœur de Paris, près des Champs-Élysées.",
+      "image": "assets/img/hotel-5.jpg",
+      "amenities": [
+        "Spa",
+        "Restaurant étoilé",
+        "Bar à champagne",
+        "WiFi gratuit",
+        "Conciergerie",
+        "Climatisation"
+      ],
+      "destination": "France",
+      "disponible": true,
+      "note": 4.7
+    },
+    {
+      "id": 6,
+      "nom": "Sydney Harbor View",
+      "adresse": "Circular Quay, Sydney, Australia",
+      "type": "Hotel 4 étoiles",
+      "nombreEtoiles": 4,
+      "prix": 200.00,
+      "description": "Hôtel avec vue imprenable sur le port de Sydney et l'Opéra House.",
+      "image": "assets/img/hotel-6.jpg",
+      "amenities": [
+        "Vue sur le port",
+        "Restaurant",
+        "Bar rooftop",
+        "WiFi gratuit",
+        "Parking",
+        "Climatisation"
+      ],
+      "destination": "Australia",
+      "disponible": true,
+      "note": 4.4
+    }
+  ]
+}

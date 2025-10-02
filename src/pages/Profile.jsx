@@ -1,348 +1,218 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import reservationsData from '../data/reservations.json';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
-function Profile() {
-  const navigate = useNavigate();
+const API_GATEWAY_URL = process.env.REACT_APP_API_GATEWAY_URL;
+
+const Profile = () => {
   const [user, setUser] = useState(null);
-  const [userReservations, setUserReservations] = useState([]);
-  const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState({});
+  const [isEditing, setIsEditing] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Vérifier l'authentification
-    const isAuthenticated = localStorage.getItem('isAuthenticated');
-    const userData = localStorage.getItem('user');
+    const isAuthenticated = localStorage.getItem("isAuthenticated");
+    const userData = localStorage.getItem("user");
 
     if (!isAuthenticated || !userData) {
-      navigate('/login');
+      navigate("/login");
       return;
     }
 
     const parsedUser = JSON.parse(userData);
-    setUser(parsedUser);
-    setEditData(parsedUser);
 
-    // Récupérer les réservations de l'utilisateur (simulation)
-    const userReservationsList = reservationsData.reservations.filter(
-      reservation => reservation.client.email === parsedUser.email
-    );
-    setUserReservations(userReservationsList);
+    fetch(`${API_GATEWAY_URL}/AUTH-SERVICE/api/users/email/${parsedUser.email}`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Impossible de charger le profil");
+        return res.json();
+      })
+      .then((data) => {
+        setUser(data);
+        setEditData(data);
+      })
+      .catch((err) => {
+        console.error(err);
+        navigate("/login");
+      });
   }, [navigate]);
 
   const handleLogout = () => {
-    localStorage.removeItem('isAuthenticated');
-    localStorage.removeItem('user');
-    navigate('/');
+    localStorage.removeItem("isAuthenticated");
+    localStorage.removeItem("user");
+    navigate("/login");
   };
 
-  const handleEditToggle = () => {
-    setIsEditing(!isEditing);
-    if (!isEditing) {
-      setEditData(user);
-    }
-  };
+  const handleSaveProfile = async () => {
+    try {
+      const response = await fetch(
+        `${API_GATEWAY_URL}/AUTH-SERVICE/api/users/${user.id}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(editData),
+        }
+      );
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setEditData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
+      if (!response.ok) throw new Error("Erreur lors de la mise à jour");
 
-  const handleSaveProfile = () => {
-    // Mettre à jour les données utilisateur
-    setUser(editData);
-    localStorage.setItem('user', JSON.stringify(editData));
-    setIsEditing(false);
-    alert('Profil mis à jour avec succès !');
-  };
-
-  const getStatusBadgeClass = (statut) => {
-    switch (statut) {
-      case 'confirmée':
-        return 'bg-success';
-      case 'en_attente':
-        return 'bg-warning';
-      case 'annulée':
-        return 'bg-danger';
-      default:
-        return 'bg-secondary';
-    }
-  };
-
-  const getStatusText = (statut) => {
-    switch (statut) {
-      case 'confirmée':
-        return 'Confirmée';
-      case 'en_attente':
-        return 'En attente';
-      case 'annulée':
-        return 'Annulée';
-      default:
-        return statut;
+      const updatedUser = await response.json();
+      setUser(updatedUser);
+      setEditData(updatedUser);
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      setIsEditing(false);
+      alert("Profil mis à jour avec succès !");
+    } catch (err) {
+      alert(err.message);
     }
   };
 
   if (!user) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}>
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
-        </div>
-      </div>
+      <p className="text-center mt-10 text-gray-600 text-lg">
+        Chargement du profil...
+      </p>
     );
   }
 
+  const initials = `${user.prenom?.[0] || ""}${user.nom?.[0] || ""}`.toUpperCase();
+
   return (
-    <div>
-      {/* Hero Header */}
-      <div className="container-fluid bg-primary py-5 mb-5 hero-header">
-        <div className="container py-5">
-          <div className="row justify-content-center py-5">
-            <div className="col-lg-10 pt-lg-5 mt-lg-5 text-center">
-              <h1 className="display-3 text-white animated slideInDown">
-                Mon Profil
-              </h1>
-              <nav aria-label="breadcrumb">
-                <ol className="breadcrumb justify-content-center">
-                  <li className="breadcrumb-item">
-                    <a href="/">Home</a>
-                  </li>
-                  <li className="breadcrumb-item text-white active" aria-current="page">
-                    Profile
-                  </li>
-                </ol>
-              </nav>
-            </div>
+    <motion.div
+      className="max-w-2xl mx-auto mt-12 px-4"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+    >
+      <div className="p-6 shadow-xl rounded-2xl bg-white">
+        {/* Header avatar + title */}
+        <div className="flex flex-col items-center mb-8">
+          <div className="w-24 h-24 rounded-full bg-blue-500 flex items-center justify-center text-white text-3xl font-bold shadow-md">
+            {initials}
           </div>
+          <h1 className="text-3xl font-semibold mt-4">
+            {user.prenom} {user.nom}
+          </h1>
+          <p className="text-gray-500">{user.role}</p>
+        </div>
+
+        {/* Infos utilisateur */}
+        <div className="space-y-5">
+          {isEditing ? (
+            <div className="grid grid-cols-1 gap-4">
+              <div>
+                <label className="block mb-1 font-medium">Nom</label>
+                <input
+                  className="w-full p-2 border rounded-lg"
+                  value={editData.nom}
+                  onChange={(e) =>
+                    setEditData({ ...editData, nom: e.target.value })
+                  }
+                />
+              </div>
+              <div>
+                <label className="block mb-1 font-medium">Prénom</label>
+                <input
+                  className="w-full p-2 border rounded-lg"
+                  value={editData.prenom}
+                  onChange={(e) =>
+                    setEditData({ ...editData, prenom: e.target.value })
+                  }
+                />
+              </div>
+              <div>
+                <label className="block mb-1 font-medium">Email</label>
+                <input
+                  type="email"
+                  className="w-full p-2 border rounded-lg"
+                  value={editData.email}
+                  onChange={(e) =>
+                    setEditData({ ...editData, email: e.target.value })
+                  }
+                />
+              </div>
+              <div>
+                <label className="block mb-1 font-medium">Téléphone</label>
+                <input
+                  className="w-full p-2 border rounded-lg"
+                  value={editData.numeroTelephone || ""}
+                  onChange={(e) =>
+                    setEditData({ ...editData, numeroTelephone: e.target.value })
+                  }
+                />
+              </div>
+              <div>
+                <label className="block mb-1 font-medium">Adresse</label>
+                <input
+                  className="w-full p-2 border rounded-lg"
+                  value={editData.adresse || ""}
+                  onChange={(e) =>
+                    setEditData({ ...editData, adresse: e.target.value })
+                  }
+                />
+              </div>
+              <div>
+                <label className="block mb-1 font-medium">Date de naissance</label>
+                <input
+                  type="date"
+                  className="w-full p-2 border rounded-lg"
+                  value={editData.dateDeNaissance || ""}
+                  onChange={(e) =>
+                    setEditData({ ...editData, dateDeNaissance: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-gray-700">
+              <p><strong>Nom :</strong> {user.nom}</p>
+              <p><strong>Prénom :</strong> {user.prenom}</p>
+              <p><strong>Email :</strong> {user.email}</p>
+              <p><strong>Téléphone :</strong> {user.numeroTelephone || "—"}</p>
+              <p><strong>Adresse :</strong> {user.adresse || "—"}</p>
+              <p><strong>Date de naissance :</strong> {user.dateDeNaissance || "—"}</p>
+            </div>
+          )}
+        </div>
+
+        {/* Boutons */}
+        <div className="flex justify-center space-x-4 mt-8">
+          {isEditing ? (
+            <>
+              <button
+                onClick={handleSaveProfile}
+                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+              >
+                Sauvegarder
+              </button>
+              <button
+                onClick={() => setIsEditing(false)}
+                className="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition"
+              >
+                Annuler
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => setIsEditing(true)}
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+            >
+              Modifier mes infos
+            </button>
+          )}
+        </div>
+
+        {/* Déconnexion */}
+        <div className="mt-10 flex justify-center">
+          <button
+            onClick={handleLogout}
+            className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+          >
+            Déconnexion
+          </button>
         </div>
       </div>
-
-      <div className="container-xxl py-5">
-        <div className="container">
-          <div className="row g-5">
-            {/* Informations Personnelles */}
-            <div className="col-lg-4">
-              <div className="bg-light rounded p-4">
-                <div className="text-center mb-4">
-                  <img
-                    src={user.avatar}
-                    alt="Avatar"
-                    className="rounded-circle mb-3"
-                    style={{ width: '120px', height: '120px', objectFit: 'cover' }}
-                  />
-                  <h4 className="text-primary">{user.name}</h4>
-                  <p className="text-muted">{user.email}</p>
-                  <span className="badge bg-primary">{user.role === 'user' ? 'Utilisateur' : 'Admin'}</span>
-                </div>
-
-                <div className="mb-4">
-                  <h6 className="text-primary mb-3">Informations</h6>
-                  {!isEditing ? (
-                    <div>
-                      <p><strong>Nom:</strong> {user.name}</p>
-                      <p><strong>Email:</strong> {user.email}</p>
-                      <p><strong>Téléphone:</strong> {user.phone || 'Non renseigné'}</p>
-                      <p><strong>Date de naissance:</strong> {user.dateNaissance || 'Non renseignée'}</p>
-                      <p><strong>Membre depuis:</strong> {user.dateInscription}</p>
-                    </div>
-                  ) : (
-                    <div>
-                      <div className="mb-3">
-                        <label className="form-label">Nom</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          name="name"
-                          value={editData.name}
-                          onChange={handleInputChange}
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label className="form-label">Email</label>
-                        <input
-                          type="email"
-                          className="form-control"
-                          name="email"
-                          value={editData.email}
-                          onChange={handleInputChange}
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label className="form-label">Téléphone</label>
-                        <input
-                          type="tel"
-                          className="form-control"
-                          name="phone"
-                          value={editData.phone || ''}
-                          onChange={handleInputChange}
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label className="form-label">Date de naissance</label>
-                        <input
-                          type="date"
-                          className="form-control"
-                          name="dateNaissance"
-                          value={editData.dateNaissance || ''}
-                          onChange={handleInputChange}
-                        />
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="d-grid gap-2">
-                  {!isEditing ? (
-                    <button className="btn btn-primary" onClick={handleEditToggle}>
-                      <i className="fa fa-edit me-2"></i>
-                      Modifier le profil
-                    </button>
-                  ) : (
-                    <>
-                      <button className="btn btn-success" onClick={handleSaveProfile}>
-                        <i className="fa fa-save me-2"></i>
-                        Sauvegarder
-                      </button>
-                      <button className="btn btn-secondary" onClick={handleEditToggle}>
-                        <i className="fa fa-times me-2"></i>
-                        Annuler
-                      </button>
-                    </>
-                  )}
-                  <button className="btn btn-outline-danger" onClick={handleLogout}>
-                    <i className="fa fa-sign-out-alt me-2"></i>
-                    Se déconnecter
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Tableau de Bord */}
-            <div className="col-lg-8">
-              {/* Statistiques */}
-              <div className="row g-4 mb-4">
-                <div className="col-md-4">
-                  <div className="bg-primary text-white rounded text-center p-4">
-                    <i className="fa fa-suitcase fa-2x mb-3"></i>
-                    <h4>{userReservations.length}</h4>
-                    <p className="mb-0">Réservations</p>
-                  </div>
-                </div>
-                <div className="col-md-4">
-                  <div className="bg-success text-white rounded text-center p-4">
-                    <i className="fa fa-check-circle fa-2x mb-3"></i>
-                    <h4>{userReservations.filter(r => r.statut === 'confirmée').length}</h4>
-                    <p className="mb-0">Confirmées</p>
-                  </div>
-                </div>
-                <div className="col-md-4">
-                  <div className="bg-warning text-white rounded text-center p-4">
-                    <i className="fa fa-dollar-sign fa-2x mb-3"></i>
-                    <h4>${userReservations.reduce((total, r) => total + r.montantTotal, 0).toFixed(2)}</h4>
-                    <p className="mb-0">Total Dépensé</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Actions Rapides */}
-              <div className="bg-light rounded p-4 mb-4">
-                <h5 className="text-primary mb-3">Actions Rapides</h5>
-                <div className="row g-3">
-                  <div className="col-md-4">
-                    <button 
-                      className="btn btn-outline-primary w-100"
-                      onClick={() => navigate('/packages')}
-                    >
-                      <i className="fa fa-plane me-2"></i>
-                      Nouveau Voyage
-                    </button>
-                  </div>
-                  <div className="col-md-4">
-                    <button 
-                      className="btn btn-outline-primary w-100"
-                      onClick={() => navigate('/hebergement')}
-                    >
-                      <i className="fa fa-bed me-2"></i>
-                      Réserver Hôtel
-                    </button>
-                  </div>
-                  <div className="col-md-4">
-                    <button 
-                      className="btn btn-outline-primary w-100"
-                      onClick={() => navigate('/mes-reservations')}
-                    >
-                      <i className="fa fa-list me-2"></i>
-                      Mes Réservations
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Dernières Réservations */}
-              <div className="bg-light rounded p-4">
-                <h5 className="text-primary mb-3">Mes Dernières Réservations</h5>
-                {userReservations.length > 0 ? (
-                  <div className="table-responsive">
-                    <table className="table table-hover">
-                      <thead>
-                        <tr>
-                          <th>ID</th>
-                          <th>Type</th>
-                          <th>Destination</th>
-                          <th>Date</th>
-                          <th>Montant</th>
-                          <th>Statut</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {userReservations.slice(0, 5).map((reservation) => (
-                          <tr key={reservation.id}>
-                            <td>#{reservation.id}</td>
-                            <td>
-                              <i className={`fa ${reservation.voyage ? 'fa-plane' : 'fa-bed'} me-2`}></i>
-                              {reservation.voyage ? 'Voyage' : 'Hébergement'}
-                            </td>
-                            <td>
-                              {reservation.voyage ? reservation.voyage.destination : 
-                               reservation.hebergement ? reservation.hebergement.destination : 'N/A'}
-                            </td>
-                            <td>
-                              {new Date(reservation.dateReservation).toLocaleDateString('fr-FR')}
-                            </td>
-                            <td>${reservation.montantTotal.toFixed(2)}</td>
-                            <td>
-                              <span className={`badge ${getStatusBadgeClass(reservation.statut)}`}>
-                                {getStatusText(reservation.statut)}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : (
-                  <div className="text-center py-4">
-                    <i className="fa fa-suitcase fa-3x text-muted mb-3"></i>
-                    <h6>Aucune réservation</h6>
-                    <p className="text-muted">Commencez à explorer nos destinations !</p>
-                    <button 
-                      className="btn btn-primary"
-                      onClick={() => navigate('/packages')}
-                    >
-                      Découvrir nos voyages
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </motion.div>
   );
-}
+};
 
 export default Profile;

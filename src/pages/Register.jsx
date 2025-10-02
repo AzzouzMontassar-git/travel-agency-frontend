@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+// src/pages/Register.jsx
+import { registerUser } from '../api/userService';
 
 function Register() {
   const navigate = useNavigate();
@@ -22,80 +24,53 @@ function Register() {
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
-    
-    // Effacer l'erreur quand l'utilisateur modifie le champ
+
     if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
+      setErrors(prev => ({ ...prev, [name]: '' }));
     }
   };
 
   const validateForm = () => {
     const newErrors = {};
-
-    if (!registerData.firstName.trim()) {
-      newErrors.firstName = 'Le prénom est requis';
-    }
-    if (!registerData.lastName.trim()) {
-      newErrors.lastName = 'Le nom est requis';
-    }
-    if (!registerData.email.trim()) {
-      newErrors.email = 'L\'email est requis';
-    } else if (!/\S+@\S+\.\S+/.test(registerData.email)) {
-      newErrors.email = 'Email invalide';
-    }
-    if (!registerData.phone.trim()) {
-      newErrors.phone = 'Le téléphone est requis';
-    }
-    if (!registerData.password) {
-      newErrors.password = 'Le mot de passe est requis';
-    } else if (registerData.password.length < 6) {
-      newErrors.password = 'Le mot de passe doit contenir au moins 6 caractères';
-    }
-    if (registerData.password !== registerData.confirmPassword) {
-      newErrors.confirmPassword = 'Les mots de passe ne correspondent pas';
-    }
-    if (!registerData.acceptTerms) {
-      newErrors.acceptTerms = 'Vous devez accepter les conditions d\'utilisation';
-    }
-
+    if (!registerData.firstName.trim()) newErrors.firstName = 'Le prénom est requis';
+    if (!registerData.lastName.trim()) newErrors.lastName = 'Le nom est requis';
+    if (!registerData.email.trim()) newErrors.email = 'L\'email est requis';
+    else if (!/\S+@\S+\.\S+/.test(registerData.email)) newErrors.email = 'Email invalide';
+    if (!registerData.phone.trim()) newErrors.phone = 'Le téléphone est requis';
+    if (!registerData.password) newErrors.password = 'Le mot de passe est requis';
+    else if (registerData.password.length < 6) newErrors.password = 'Mot de passe min 6 caractères';
+    if (registerData.password !== registerData.confirmPassword) newErrors.confirmPassword = 'Les mots de passe ne correspondent pas';
+    if (!registerData.acceptTerms) newErrors.acceptTerms = 'Vous devez accepter les conditions d\'utilisation';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (!validateForm()) {
-      return;
-    }
-
+    if (!validateForm()) return;
     setIsLoading(true);
 
     try {
-      // Simulation de l'enregistrement
-      await new Promise(resolve => setTimeout(resolve, 2000));
-
-      // Créer l'utilisateur
-      const userData = {
-        id: Date.now(),
-        name: `${registerData.firstName} ${registerData.lastName}`,
+      const userPayload = {
+        prenom: registerData.firstName,
+        nom: registerData.lastName,
         email: registerData.email,
-        phone: registerData.phone,
-        dateNaissance: registerData.dateNaissance,
-        role: 'client',
-        avatar: 'assets/img/testimonial-2.jpg'
+        motDePasse: registerData.password,
+        numeroTelephone: registerData.phone,
+        dateDeNaissance: registerData.dateNaissance,
+        role: 'CLIENT',
+        adresse: '' // Optionnel
       };
 
-      localStorage.setItem('user', JSON.stringify(userData));
+      const savedUser = await registerUser(userPayload);
+
+      localStorage.setItem('user', JSON.stringify(savedUser));
       localStorage.setItem('isAuthenticated', 'true');
 
       alert('Inscription réussie ! Bienvenue !');
       navigate('/profile');
     } catch (error) {
-      setErrors({ general: 'Erreur lors de l\'inscription. Veuillez réessayer.' });
+      setErrors({ general: error.message });
     } finally {
       setIsLoading(false);
     }
@@ -108,9 +83,7 @@ function Register() {
           <div className="col-lg-6 col-md-8 col-sm-10">
             <div className="auth-card bg-white rounded shadow-lg p-5">
               <div className="text-center mb-4">
-                <div className="mb-3">
-                  <i className="fa fa-user-plus text-primary fs-1 mb-3"></i>
-                </div>
+                <i className="fa fa-user-plus text-primary fs-1 mb-3"></i>
                 <h3 className="text-primary fw-bold">Créer un compte</h3>
                 <p className="text-muted">Rejoignez Tourist Travel</p>
               </div>
@@ -124,6 +97,7 @@ function Register() {
 
               <form onSubmit={handleSubmit}>
                 <div className="row g-3">
+                  {/* Prénom */}
                   <div className="col-md-6">
                     <div className="form-floating">
                       <input
@@ -134,15 +108,13 @@ function Register() {
                         placeholder="Prénom"
                         value={registerData.firstName}
                         onChange={handleInputChange}
-                        required
                       />
                       <label htmlFor="firstName">Prénom</label>
-                      {errors.firstName && (
-                        <div className="invalid-feedback">{errors.firstName}</div>
-                      )}
+                      {errors.firstName && <div className="invalid-feedback">{errors.firstName}</div>}
                     </div>
                   </div>
 
+                  {/* Nom */}
                   <div className="col-md-6">
                     <div className="form-floating">
                       <input
@@ -153,15 +125,13 @@ function Register() {
                         placeholder="Nom"
                         value={registerData.lastName}
                         onChange={handleInputChange}
-                        required
                       />
                       <label htmlFor="lastName">Nom</label>
-                      {errors.lastName && (
-                        <div className="invalid-feedback">{errors.lastName}</div>
-                      )}
+                      {errors.lastName && <div className="invalid-feedback">{errors.lastName}</div>}
                     </div>
                   </div>
 
+                  {/* Email */}
                   <div className="col-12">
                     <div className="form-floating">
                       <input
@@ -169,18 +139,16 @@ function Register() {
                         className={`form-control ${errors.email ? 'is-invalid' : ''}`}
                         id="email"
                         name="email"
-                        placeholder="votre@email.com"
+                        placeholder="Email"
                         value={registerData.email}
                         onChange={handleInputChange}
-                        required
                       />
                       <label htmlFor="email">Adresse email</label>
-                      {errors.email && (
-                        <div className="invalid-feedback">{errors.email}</div>
-                      )}
+                      {errors.email && <div className="invalid-feedback">{errors.email}</div>}
                     </div>
                   </div>
 
+                  {/* Téléphone */}
                   <div className="col-12">
                     <div className="form-floating">
                       <input
@@ -191,15 +159,13 @@ function Register() {
                         placeholder="Téléphone"
                         value={registerData.phone}
                         onChange={handleInputChange}
-                        required
                       />
                       <label htmlFor="phone">Téléphone</label>
-                      {errors.phone && (
-                        <div className="invalid-feedback">{errors.phone}</div>
-                      )}
+                      {errors.phone && <div className="invalid-feedback">{errors.phone}</div>}
                     </div>
                   </div>
 
+                  {/* Date de naissance */}
                   <div className="col-12">
                     <div className="form-floating">
                       <input
@@ -214,6 +180,7 @@ function Register() {
                     </div>
                   </div>
 
+                  {/* Mot de passe */}
                   <div className="col-md-6">
                     <div className="form-floating">
                       <input
@@ -224,15 +191,13 @@ function Register() {
                         placeholder="Mot de passe"
                         value={registerData.password}
                         onChange={handleInputChange}
-                        required
                       />
                       <label htmlFor="password">Mot de passe</label>
-                      {errors.password && (
-                        <div className="invalid-feedback">{errors.password}</div>
-                      )}
+                      {errors.password && <div className="invalid-feedback">{errors.password}</div>}
                     </div>
                   </div>
 
+                  {/* Confirmer mot de passe */}
                   <div className="col-md-6">
                     <div className="form-floating">
                       <input
@@ -240,18 +205,16 @@ function Register() {
                         className={`form-control ${errors.confirmPassword ? 'is-invalid' : ''}`}
                         id="confirmPassword"
                         name="confirmPassword"
-                        placeholder="Confirmer le mot de passe"
+                        placeholder="Confirmer mot de passe"
                         value={registerData.confirmPassword}
                         onChange={handleInputChange}
-                        required
                       />
                       <label htmlFor="confirmPassword">Confirmer</label>
-                      {errors.confirmPassword && (
-                        <div className="invalid-feedback">{errors.confirmPassword}</div>
-                      )}
+                      {errors.confirmPassword && <div className="invalid-feedback">{errors.confirmPassword}</div>}
                     </div>
                   </div>
 
+                  {/* Acceptation termes */}
                   <div className="col-12">
                     <div className="form-check">
                       <input
@@ -261,17 +224,15 @@ function Register() {
                         name="acceptTerms"
                         checked={registerData.acceptTerms}
                         onChange={handleInputChange}
-                        required
                       />
                       <label className="form-check-label" htmlFor="acceptTerms">
                         J'accepte les <a href="#" className="text-primary">conditions d'utilisation</a> et la <a href="#" className="text-primary">politique de confidentialité</a>
                       </label>
-                      {errors.acceptTerms && (
-                        <div className="invalid-feedback d-block">{errors.acceptTerms}</div>
-                      )}
+                      {errors.acceptTerms && <div className="invalid-feedback d-block">{errors.acceptTerms}</div>}
                     </div>
                   </div>
 
+                  {/* Bouton */}
                   <div className="col-12">
                     <button
                       className="btn btn-primary w-100 py-3"
@@ -280,13 +241,11 @@ function Register() {
                     >
                       {isLoading ? (
                         <>
-                          <i className="fa fa-spinner fa-spin me-2"></i>
-                          Création en cours...
+                          <i className="fa fa-spinner fa-spin me-2"></i> Création en cours...
                         </>
                       ) : (
                         <>
-                          <i className="fa fa-user-plus me-2"></i>
-                          Créer mon compte
+                          <i className="fa fa-user-plus me-2"></i> Créer mon compte
                         </>
                       )}
                     </button>
@@ -299,9 +258,7 @@ function Register() {
               <div className="text-center">
                 <p className="mb-0">
                   Déjà un compte ? 
-                  <Link to="/login" className="text-primary ms-2">
-                    Se connecter
-                  </Link>
+                  <Link to="/login" className="text-primary ms-2">Se connecter</Link>
                 </p>
               </div>
             </div>
@@ -314,19 +271,16 @@ function Register() {
           background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
           min-height: 100vh;
         }
-        
         .auth-card {
           background: white;
           border-radius: 15px;
           box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
-        
         .auth-card .form-control {
           padding: 12px 15px;
           border-radius: 8px;
           border: 1px solid #d1d3e2;
         }
-        
         .auth-card .btn-primary {
           padding: 12px;
           border-radius: 8px;
